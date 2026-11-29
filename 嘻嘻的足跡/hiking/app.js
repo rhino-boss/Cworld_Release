@@ -20,7 +20,7 @@ const st = {
 const save = k => LS.set(k, st[k]);
 
 // ── 完登紀錄 ──
-//   百岳：hikeRecords（登山紀錄，sync.js 會同步到雲端 records.json）
+//   百岳：hikeRecords（登山紀錄，存在 localStorage，沒有雲端同步）
 //   小百岳：peaksSmallDone（原本小百岳地圖的勾選清單）
 const readJson = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? d; } catch { return d; } };
 const hikeRecords = () => readJson('hikeRecords', []);
@@ -37,12 +37,7 @@ function markDone(names) {
     days: '', location: '', weight: '', distance: '', gain: '', note: '由完百計畫標記完登', photos: [], emoji: '🏔',
   }));
   localStorage.setItem('hikeRecords', JSON.stringify(records));
-  warnNoToken();
   return add;
-}
-// sync.js 每次開頁都會用雲端 records.json 蓋掉本機，沒有 Token 的修改在換頁後會消失
-function warnNoToken() {
-  if (window.HikeSync && !HikeSync.hasToken()) setTimeout(() => toast('⚠ 未設定雲端 Token，這筆完登換頁後會被雲端資料蓋掉，請按頁尾「雲端同步設定」貼上 Token'), 50);
 }
 
 // 制霸地圖只負責顯示，完登狀態一律由「紀錄」裡的山頭標記換算出來；
@@ -1141,5 +1136,5 @@ function renderCoef() {
 
 render();
 const refresh = () => { if (!document.querySelector('.dark-sheet, .modal') && !/^#(trip|builder|coef|gear)/.test(location.hash)) render(); };
-if (window.HikeSync) HikeSync.onReady(() => { migrate(); refresh(); }); else migrate();
+migrate();
 window.addEventListener('storage', e => { if (e.key === 'hikeRecords' || e.key === 'peaksSmallDone') refresh(); });
