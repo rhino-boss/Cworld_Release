@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>爬山2（版本一）· 完百計畫</title>
+  <title>爬山2（版本二）· 完百計畫</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f4a3a'/%3E%3Cpath d='M10 50 L26 22 L34 34 L42 26 L56 50 Z' fill='%23e9e4d6'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -247,32 +247,147 @@
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 150; display: grid; place-items: center; padding: 16px; }
     .modal .box { background: var(--surface); border-radius: 8px; max-width: 440px; width: 100%; max-height: 80vh; overflow: auto; padding: 18px; }
     .modal pre { white-space: pre-wrap; font-size: .78rem; background: var(--bg); padding: 12px; border-radius: 4px; margin: 10px 0; }
+
+    /* ═════ 版本二：網頁版版面 ═════ */
+    :root { --tabbar-h: 0px; --wrap: 1180px; --visited: #e85d2f; --unvisited: #7a9a8a; }
+    html, body { background: var(--bg); }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding-left: 28px; padding-right: 28px; }
+    header.site { position: sticky; top: 0; z-index: 900; background: rgba(251,250,247,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .site-in { display: flex; align-items: center; gap: 32px; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
+    .brand .logo { width: 30px; height: 30px; border-radius: 8px; background: var(--brand); display: grid; place-items: center; }
+    .brand .logo svg { width: 20px; height: 20px; }
+    .brand .title { font-family: var(--serif); font-size: 1.15rem; letter-spacing: 3px; font-weight: 700; }
+    .nav { display: flex; gap: 2px; align-self: stretch; }
+    .nav a { display: flex; align-items: center; padding: 0 14px; font-size: .92rem; color: var(--ink-2); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+    .nav a:hover { color: var(--ink); }
+    .nav a.on { color: var(--ink); font-weight: 700; border-bottom-color: var(--brand); }
+    .site-r { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+    .site-r .home { font-size: .82rem; color: var(--ink-2); text-decoration: none; }
+    .site-r .help { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); }
+    main#view { padding-top: 36px; padding-bottom: 64px; min-height: calc(100vh - 140px); }
+    .site-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 28px; border-top: 1px solid var(--line); font-size: .78rem; color: var(--ink-2); }
+    .site-foot a { color: var(--ink-2); }
+    #sync-bar { bottom: 14px !important; right: 14px !important; }
+
+    h1.page { font-size: 2rem; margin-bottom: 0; }
+    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
+    .page-head p { color: var(--ink-2); font-size: .9rem; margin-top: 8px; }
+    .trip-title { font-size: 1.9rem; }
+    .layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 28px; align-items: start; }
+    .layout > .side { position: sticky; top: 88px; }
+    .toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 22px; }
+    .toolbar .search { flex: 1; min-width: 260px; }
+    .toolbar .seg { margin: 0; min-width: 380px; }
+    .hscroll { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); overflow: visible; margin: 0 0 18px; padding: 0; }
+    .cat { flex: auto; transition: border-color .15s; }
+    .cat:hover { border-color: #b9c6dc; }
+    .list.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; border: none; background: none; overflow: visible; }
+    .list.cards .item { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); transition: box-shadow .2s, transform .2s; }
+    .list.cards .item:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); transform: translateY(-2px); }
+    .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .tools .action-card { height: 100%; }
+    .action-card { border-radius: 8px; transition: box-shadow .2s; }
+    .action-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,.07); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+    .days-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 16px; }
+    .days-grid .day { margin: 0 !important; }
+    .narrow { max-width: 760px; }
+    .go-grid { grid-template-columns: repeat(4, 1fr); }
+    .card { border-radius: 8px; }
+
+    /* 完百 */
+    .big-num { color: var(--ink); }
+    .bar.light { background: var(--line); }
+    .grid100.light { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+    .grid100.light button { background: var(--surface); color: var(--ink); border: 1px solid var(--line); padding: 10px 4px; transition: transform .15s; }
+    .grid100.light button:hover { transform: translateY(-2px); }
+    .grid100.light button small { color: var(--ink-3); }
+    .grid100.light button.got { background: #e0a243; border-color: #e0a243; color: #1a1a1a; }
+    .grid100.light button.got small { color: #4a3510; }
+
+    /* 地圖（沿用「爬山」頁樣式） */
+    .map-layout { grid-template-columns: minmax(0, 1fr) 300px; }
+    .map-wrap { position: relative; }
+    #map { height: 72vh; min-height: 480px; border-radius: 10px; }
+    .peak-side { padding: 12px; }
+    .peak-side .search { padding: 8px 10px; margin-bottom: 8px; }
+    .peak-list { max-height: calc(72vh - 70px); overflow-y: auto; }
+    .peak-row { display: flex; align-items: center; gap: 10px; padding: 8px 6px; border-radius: 6px; cursor: pointer; }
+    .peak-row:hover { background: var(--bg); }
+    .peak-row i { width: 9px; height: 9px; border-radius: 50%; background: var(--unvisited); flex: none; }
+    .peak-row.got i { background: var(--visited); }
+    .peak-row .nm { font-size: .86rem; font-weight: 600; }
+    .peak-row .mt { font-size: .7rem; color: var(--ink-3); }
+    .peak-row.got .nm { color: var(--visited); }
+    .marker-triangle { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .marker-triangle .tri { font-size: .7rem; flex-shrink: 0; filter: drop-shadow(0 1px 2px rgba(0,0,0,.2)); }
+    .tri-visited { color: var(--visited); }
+    .tri-unvisited { color: var(--unvisited); }
+    .marker-triangle .label-wrap { background: rgba(255,255,255,.92); border-radius: 5px; padding: 2px 7px; box-shadow: 0 1px 6px rgba(0,0,0,.13); display: flex; align-items: baseline; gap: 5px; }
+    .marker-triangle .lbl-name { font-size: .78rem; font-weight: 600; color: #222; }
+    .marker-triangle .lbl-name.visited { color: var(--visited); }
+    .marker-triangle .lbl-alt { font-size: .7rem; color: #888; }
+    .leaflet-popup-content-wrapper { border-radius: 14px !important; box-shadow: 0 8px 32px rgba(0,0,0,.18) !important; padding: 0 !important; overflow: hidden; }
+    .leaflet-popup-content { margin: 0 !important; }
+    .popup-inner { padding: 16px 18px; min-width: 220px; }
+    .popup-title { font-size: 1rem; font-weight: 700; color: var(--brand); }
+    .popup-sub { font-size: .78rem; color: var(--ink-2); margin-top: 3px; }
+    .popup-date { font-size: .75rem; color: var(--visited); font-weight: 700; margin-top: 4px; }
+    .popup-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .pbtn { padding: 7px 14px; border-radius: 8px; border: none; font-size: .82rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .pbtn-primary { background: var(--brand); color: #fff; flex: 1; }
+    .pbtn-danger { background: #ffeee8; color: var(--visited); flex: 1; }
+    .zoom-hint { position: absolute; bottom: 30px; left: 12px; z-index: 500; background: rgba(255,255,255,.9); border-radius: 8px; padding: 6px 12px; font-size: .75rem; color: var(--ink-2); box-shadow: 0 1px 8px rgba(0,0,0,.12); pointer-events: none; }
+
+    @media (max-width: 960px) {
+      .layout, .map-layout, .two-col { grid-template-columns: 1fr; }
+      .layout > .side { position: static; }
+      .peak-list { max-height: 320px; }
+    }
+    @media (max-width: 680px) {
+      .wrap { padding-left: 16px; padding-right: 16px; }
+      .site-in { flex-wrap: wrap; height: auto; gap: 0 12px; padding-top: 10px; }
+      .nav { order: 3; width: 100%; overflow-x: auto; height: 44px; scrollbar-width: none; }
+      .nav a { padding: 0 10px; }
+      main#view { padding-top: 24px; }
+      h1.page { font-size: 1.6rem; }
+      .toolbar .seg { min-width: 0; width: 100%; }
+      .toolbar .search { min-width: 0; width: 100%; }
+      .days-grid, .list.cards { grid-template-columns: 1fr; }
+      .hscroll { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .go-grid { grid-template-columns: 1fr 1fr; }
+      #map { height: 60vh; }
+    }
   </style>
 </head>
 <body>
-<div class="app">
-  <header class="appbar">
-    <div class="logo"><svg viewBox="0 0 24 24"><path d="M2 20 L9 8 L12.5 13 L15.5 9.5 L22 20 Z" fill="#e9e4d6"/></svg></div>
-    <div class="title">完百計畫</div>
-    <a class="home" href="../../">← Cworld</a>
-    <button class="help" onclick="showHelp()">?</button>
-  </header>
+<header class="site">
+  <div class="wrap site-in">
+    <a class="brand" href="#trips">
+      <span class="logo"><svg viewBox="0 0 24 24"><path d="M2 20 L9 8 L12.5 13 L15.5 9.5 L22 20 Z" fill="#e9e4d6"/></svg></span>
+      <span class="title">完百計畫</span>
+    </a>
+    <nav class="nav">
+      <a class="tab" data-tab="trips" href="#trips">行程規劃</a>
+      <a class="tab" data-tab="routes" href="#routes">路線</a>
+      <a class="tab" data-tab="done" href="#done">完百</a>
+      <a class="tab" data-tab="coef" href="#coef">我的係數</a>
+      <a class="tab" data-tab="go" href="#go">行進記錄</a>
+    </nav>
+    <div class="site-r">
+      <button class="help" onclick="showHelp()" title="怎麼用">?</button>
+      <a class="home" href="../../../">← Cworld</a>
+    </div>
+  </div>
+</header>
 
-  <main id="view"></main>
+<main id="view" class="wrap"></main>
 
-  <nav class="tabbar">
-    <a class="tab" data-tab="trips" href="#trips">
-      <svg viewBox="0 0 24 24"><path d="M3 20 L10 8 L13 13 L16 9 L21 20 Z"/><circle cx="17" cy="5" r="1.5"/></svg>行程</a>
-    <a class="tab" data-tab="routes" href="#routes">
-      <svg viewBox="0 0 24 24"><path d="M4 5 L9 3 L15 5 L20 3 V19 L15 21 L9 19 L4 21 Z M9 3 V19 M15 5 V21"/></svg>路線</a>
-    <a class="tab fab" data-tab="go" href="#go">
-      <div class="disc"><svg viewBox="0 0 24 24"><path d="M12 3 L19 20 L12 16 L5 20 Z"/></svg></div>行進</a>
-    <a class="tab" data-tab="done" href="#done">
-      <svg viewBox="0 0 24 24"><path d="M3 20 L10 7 L14 13 L17 10 L21 20 Z"/><path d="M10 7 V3 L13 4 L10 5"/></svg>完百</a>
-    <a class="tab" data-tab="coef" href="#coef">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 13 L15 9 M10 3 H14"/></svg>我的係數</a>
-  </nav>
-</div>
+<footer class="wrap site-foot">
+  <span>完百計畫 · 爬山2 — 完登紀錄與「爬山」頁共用</span>
+  <a href="../v1/">看版本一（App 版）→</a>
+</footer>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
