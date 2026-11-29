@@ -1,6 +1,6 @@
 /* ============================================================
    槍劍縱走：跨裝置同步（GitHub 當資料庫）
-   - 讀取：任何人都能讀 travel/japan-alps-2026/data.json（公開、免 token）
+   - 讀取：任何人都能讀 嘻嘻的足跡/遊牧民族/260911_槍劍縱走/data.json（公開、免 token）
    - 寫入：需要 GitHub Personal Access Token（存在瀏覽器 localStorage）
    同步內容：勾選、清單、可編輯文字、住宿狀態
    不同步：各區塊展開狀態、檢視／編輯模式（屬於各裝置自己的偏好）
@@ -8,9 +8,9 @@
 (function () {
   const GH = {
     owner: 'rhino-boss',
-    repo: 'Cworld',
+    repo: 'Cworld_Release',
     branch: 'main',
-    dataFile: 'travel/japan-alps-2026/data.json',
+    dataFile: '嘻嘻的足跡/遊牧民族/260911_槍劍縱走/data.json',
   };
   const PREFIX = 'alps26.';
   const SKIP = ['alps26.open', 'alps26.mode'];
